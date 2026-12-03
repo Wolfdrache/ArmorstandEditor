@@ -1,0 +1,17 @@
+name: ArmorstandEditor
+version: ${project.version}
+main: com.wolfdrache.ase.ArmorstandEditor
+api-version: 1.19
+description: An Armorstand Editor plugin for Minecraft 1.19.3
+author: Wolfdrache
+
+commands:
+  aseItem:
+    description: gives the player the Armorstand Editor item
+    usage: /aseItem
+    permission: ase.use
+
+permissions:
+  ase.use:
+    description: Allows the player to use the Armorstand Editor
+    default: op
