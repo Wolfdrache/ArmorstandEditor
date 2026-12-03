@@ -7,6 +7,7 @@ import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
@@ -40,7 +41,7 @@ public class AseListener implements Listener {
         aseGui.open(player);
     }
 
-    @EventHandler
+    @EventHandler (priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerTryEditArmorstand(PlayerInteractAtEntityEvent event) {
         Player player = event.getPlayer();
         if (!player.hasPermission("ase.use")) return;
@@ -49,9 +50,9 @@ public class AseListener implements Listener {
         event.setCancelled(true);
         Entity entity = event.getRightClicked();
         if (!(entity instanceof ArmorStand armorStand)) return;
-        aseManager.playerEditsArmorstand(player, armorStand, false);
+        aseManager.playerEditsArmorstand(player, armorStand, player.isSneaking());
     }
-    @EventHandler
+    @EventHandler (priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerTryEditArmorstandLeft(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player)) return;
         if (!player.hasPermission("ase.use")) return;

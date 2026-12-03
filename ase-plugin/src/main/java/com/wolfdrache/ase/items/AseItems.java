@@ -38,6 +38,11 @@ public class AseItems {
 
     public static final ItemStack coarseAdjustmentItem = ItemHelper.createAdjustmentTypeItem(PlayerData.AdjustmentType.COARSE, Material.COARSE_DIRT, "§2§nGrobe Anpassung", "§7Bewegt den Armorstand in großen Schritten");
     public static final ItemStack fineAdjustmentItem = ItemHelper.createAdjustmentTypeItem(PlayerData.AdjustmentType.FINE, Material.SAND, "§2§nFeine Anpassung", "§7Bewegt den Armorstand in kleinen Schritten");
+
+    public static final ItemStack copySlot1Item = ItemHelper.createCopySlotItem(1, Material.PAPER, "§2§nKopier Slot 1", "§7Speichert die Pose des Armor Stands in Slot 1");
+    public static final ItemStack copySlot2Item = ItemHelper.createCopySlotItem(2, Material.PAPER, "§2§nKopier Slot 2", "§7Speichert die Pose des Armor Stands in Slot 2");
+    public static final ItemStack copySlot3Item = ItemHelper.createCopySlotItem(3, Material.PAPER, "§2§nKopier Slot 3", "§7Speichert die Pose des Armor Stands in Slot 3");
+    public static final ItemStack copySlot4Item = ItemHelper.createCopySlotItem(4, Material.PAPER, "§2§nKopier Slot 4", "§7Speichert die Pose des Armor Stands in Slot 4");
     // fine: xyz = 1/32   yaw = 3   rotation = 3
     // coarse: xyz = 1    yaw = 30  rotation = 30
 }

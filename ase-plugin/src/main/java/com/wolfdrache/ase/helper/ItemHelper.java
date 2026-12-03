@@ -15,8 +15,9 @@ public class ItemHelper {
     private static final NamespacedKey editTypeKey = new NamespacedKey("armorstandeditor", "edit_type");
     private static final NamespacedKey adjustmentTypeKey = new NamespacedKey("armorstandeditor", "adjustment_type");
     private static final NamespacedKey axisTypeKey = new NamespacedKey("armorstandeditor", "axis_type");
+    private static final NamespacedKey copySlotKey = new NamespacedKey("armorstandeditor", "copy_slot");
 
-    private static ItemStack createItemWithLore(Material material, String displayName, String... lore) {
+    public static ItemStack createItemWithLore(Material material, String displayName, String... lore) {
         ItemStack item = new ItemStack(material);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -24,6 +25,9 @@ public class ItemHelper {
             meta.lore(Arrays.stream(lore)
                     .map(MessageHelper::createComponent)
                     .toList());
+            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            meta.addItemFlags(ItemFlag.HIDE_ITEM_SPECIFICS);
             item.setItemMeta(meta);
         }
         return item;
@@ -34,9 +38,6 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.getPersistentDataContainer().set(axisTypeKey, PersistentDataType.STRING, axis.name());
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-            meta.addItemFlags(ItemFlag.HIDE_ITEM_SPECIFICS);
             item.setItemMeta(meta);
         }
         return item;
@@ -65,9 +66,6 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.getPersistentDataContainer().set(editTypeKey, PersistentDataType.STRING, editType.name());
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-            meta.addItemFlags(ItemFlag.HIDE_ITEM_SPECIFICS);
             item.setItemMeta(meta);
         }
         return item;
@@ -96,9 +94,6 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
             meta.getPersistentDataContainer().set(adjustmentTypeKey, PersistentDataType.STRING, adjustmentType.name());
-            meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
-            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-            meta.addItemFlags(ItemFlag.HIDE_ITEM_SPECIFICS);
             item.setItemMeta(meta);
         }
         return item;
@@ -130,5 +125,27 @@ public class ItemHelper {
             item.setItemMeta(meta);
         }
         return item;
+    }
+
+    public static ItemStack createCopySlotItem(int slot, Material material, String displayName, String... lore) {
+        ItemStack item = createItemWithLore(material, displayName, lore);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(copySlotKey, PersistentDataType.INTEGER, slot);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+    public static boolean isCopySlotItem(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return false;
+        return meta.getPersistentDataContainer().has(copySlotKey, PersistentDataType.INTEGER);
+    }
+    public static Integer getCopySlotFromItem(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return null;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return null;
+        return meta.getPersistentDataContainer().get(copySlotKey, PersistentDataType.INTEGER);
     }
 }

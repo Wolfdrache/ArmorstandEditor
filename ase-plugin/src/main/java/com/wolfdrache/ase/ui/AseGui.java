@@ -48,6 +48,11 @@ public class AseGui implements Listener {
         gui.setItem(37, AseItems.copyItem);
         gui.setItem(38, AseItems.pasteItem);
 
+        gui.setItem(45, AseItems.copySlot1Item);
+        gui.setItem(46, AseItems.copySlot2Item);
+        gui.setItem(47, AseItems.copySlot3Item);
+        gui.setItem(48, AseItems.copySlot4Item);
+
         gui.setItem(24, AseItems.showArmsItem);
         gui.setItem(25, AseItems.visibilityItem);
         gui.setItem(26, AseItems.sizeItem);
@@ -75,6 +80,10 @@ public class AseGui implements Listener {
         } else if (ItemHelper.isAxisItem(clickedItem)) {
             PlayerData.Axis axis = ItemHelper.getAxisFromItem(clickedItem);
             aseManager.setPlayerAxis(player, axis);
+        } else if (ItemHelper.isCopySlotItem(clickedItem)) {
+            int slot = ItemHelper.getCopySlotFromItem(clickedItem);
+            aseManager.getPlayerData(player).copySlot = slot;
+            player.sendActionBar(MessageHelper.createComponent("§eKopier Slot §6" + slot + " §eaktiviert"));
         }
     }
 

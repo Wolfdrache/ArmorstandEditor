@@ -3,6 +3,7 @@ package com.wolfdrache.ase.manager;
 import com.wolfdrache.ase.helper.MessageHelper;
 import com.wolfdrache.ase.models.ArmorstandData;
 import com.wolfdrache.ase.models.PlayerData;
+import com.wolfdrache.ase.ui.EquipmentGui;
 import org.bukkit.Location;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
@@ -13,7 +14,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class AseManager {
+    private final EquipmentGui equipmentGui;
     private final Map<Player, PlayerData> playerDataMap = new HashMap<>();
+
+    public AseManager(EquipmentGui equipmentGui) {
+        this.equipmentGui = equipmentGui;
+    }
 
     public PlayerData getPlayerData(Player player) {
         return playerDataMap.computeIfAbsent(player, p -> new PlayerData());
@@ -41,7 +47,7 @@ public class AseManager {
     public void playerEditsArmorstand(Player player, ArmorStand armorStand, boolean leftClick) {
         PlayerData playerData = getPlayerData(player);
         switch (playerData.editType) {
-            case None -> player.sendActionBar(MessageHelper.createComponent("§eWähle zuerst eine Option aus"));
+            case None -> MessageHelper.sendActionBar(player, "§eWähle zuerst eine Option aus");
             case PLACEMENT -> {
                 double moveAmount = playerData.adjustmentType == PlayerData.AdjustmentType.COARSE ? 1.0 : 0.03125;
                 if(!leftClick) moveAmount = -moveAmount;
@@ -56,7 +62,6 @@ public class AseManager {
                 if(!leftClick) rotationAmount = -rotationAmount;
                 armorStand.teleport(new Location(armorStand.getWorld(), armorStand.getLocation().getX(), armorStand.getLocation().getY(), armorStand.getLocation().getZ(), (float) (armorStand.getLocation().getYaw() + rotationAmount), armorStand.getLocation().getPitch()));
             }
-            case SIZE -> armorStand.setSmall(!armorStand.isSmall());
             case HEAD -> {
                 EulerAngle currentHeadPose = armorStand.getHeadPose();
                 double adjustmentAmount = playerData.adjustmentType == PlayerData.AdjustmentType.COARSE ? Math.toRadians(30.0) : Math.toRadians(3.0);
@@ -125,22 +130,41 @@ public class AseManager {
                 armorStand.setRightLegPose(new EulerAngle(0, 0, 0));
                 armorStand.setLeftLegPose(new EulerAngle(0, 0, 0));
             }
-            case SHOW_ARMS -> armorStand.setArms(!armorStand.hasArms());
-            case BASEPLATE -> armorStand.setBasePlate(!armorStand.hasBasePlate());
-            case INVISIBLE -> armorStand.setVisible(!armorStand.isVisible());
-            case GRAVITY -> armorStand.setGravity(!armorStand.hasGravity());
+            case SHOW_ARMS -> {
+                boolean newArmsState = !armorStand.hasArms();
+                armorStand.setArms(newArmsState);
+                MessageHelper.sendActionBar(player, newArmsState? "§eArme eingeschaltet" : "§eArme ausgeschaltet");
+            }
+            case BASEPLATE -> {
+                boolean newBasePlateState = !armorStand.hasBasePlate();
+                armorStand.setBasePlate(newBasePlateState);
+                MessageHelper.sendActionBar(player, newBasePlateState? "§eBodenplatte eingeschaltet" : "§eBodenplatte ausgeschaltet");
+            }
+            case INVISIBLE -> {
+                boolean newInvisibilityState = !armorStand.isInvisible();
+                armorStand.setInvisible(newInvisibilityState);
+                MessageHelper.sendActionBar(player, newInvisibilityState? "§eUnsichtbarkeit eingeschaltet" : "§eUnsichtbarkeit ausgeschaltet");
+            }
+            case GRAVITY -> {
+                boolean newGravityState = !armorStand.hasGravity();
+                armorStand.setGravity(newGravityState);
+                MessageHelper.sendActionBar(player, newGravityState? "§eSchwerkraft eingeschaltet" : "§eSchwerkraft ausgeschaltet");
+            }
+            case SIZE -> {
+                boolean newSizeState = !armorStand.isSmall();
+                armorStand.setSmall(newSizeState);
+                MessageHelper.sendActionBar(player, newSizeState? "§eKleine Größe eingeschaltet" : "§eGroße Größe eingeschaltet");
+            }
             case COPY -> {
-                playerData.copiedArmorstandData = new ArmorstandData(armorStand);
-                player.sendActionBar(MessageHelper.createComponent("§aArmorstand kopiert"));
+                playerData.setActiveCopyData(armorStand);
+                player.sendActionBar(MessageHelper.createComponent("§aArmorstand kopiert in Slot §6" + playerData.copySlot));
+                playerData.editType = PlayerData.AseEditType.PASTE;
             }
             case PASTE -> {
-                if (playerData.copiedArmorstandData == null) {
-                    player.sendActionBar(MessageHelper.createComponent("§cKein Armorstand zum Einfügen kopiert"));
-                    return;
-                }
-                playerData.copiedArmorstandData.applyToArmorStand(armorStand);
+                playerData.getActiveCopyData().applyToArmorStand(armorStand);
             }
             case EQUIPMENT -> {
+                equipmentGui.open(player, armorStand);
             }
         }
     }

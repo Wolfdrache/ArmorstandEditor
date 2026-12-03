@@ -6,22 +6,23 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.EulerAngle;
 
 public class ArmorstandData {
-    public final ItemStack[] armorContent;
-    public final ItemStack itemInMainHand;
-    public final ItemStack itemInOffHand;
-    public final EulerAngle headPose;
-    public final EulerAngle bodyPose;
-    public final EulerAngle leftArmPose;
-    public final EulerAngle rightArmPose;
-    public final EulerAngle leftLegPose;
-    public final EulerAngle rightLegPose;
-    public final boolean isSmall;
-    public final boolean hasArms;
-    public final boolean hasBasePlate;
-    public final boolean isVisible;
-    public final boolean hasGravity;
+    private ItemStack[] armorContent = new ItemStack[4];
+    private ItemStack itemInMainHand = null;
+    private ItemStack itemInOffHand = null;
+    private EulerAngle headPose = new EulerAngle(0, 0, 0);
+    private EulerAngle bodyPose = new EulerAngle(0, 0, 0);
+    private EulerAngle leftArmPose = new EulerAngle(0, 0, 0);
+    private EulerAngle rightArmPose = new EulerAngle(0, 0, 0);
+    private EulerAngle leftLegPose = new EulerAngle(0, 0, 0);
+    private EulerAngle rightLegPose = new EulerAngle(0, 0, 0);
+    private boolean isSmall = false;
+    private boolean hasArms = true;
+    private boolean hasBasePlate = true;
+    private boolean isVisible = true;
+    private boolean hasGravity = false;
 
-    public ArmorstandData (ArmorStand armorStand) {
+    public ArmorstandData() {}
+    public void setArmorstandData(ArmorStand armorStand) {
         EntityEquipment equipment = armorStand.getEquipment();
         this.armorContent = equipment.getArmorContents().clone();
         this.itemInMainHand = equipment.getItemInMainHand().clone();
