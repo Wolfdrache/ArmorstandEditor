@@ -1,5 +1,6 @@
 package com.wolfdrache.ase.listener;
 
+import com.wolfdrache.ase.helper.ItemHelper;
 import com.wolfdrache.ase.items.AseItems;
 import com.wolfdrache.ase.manager.AseManager;
 import com.wolfdrache.ase.ui.AseGui;
@@ -41,6 +42,18 @@ public class AseListener implements Listener {
         aseGui.open(player);
     }
 
+    @EventHandler (priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onArmorstandRename (PlayerInteractAtEntityEvent event) {
+        Player player = event.getPlayer();
+        if (!player.hasPermission("ase.use")) return;
+        ItemStack itemInHand = player.getInventory().getItemInMainHand();
+        if (!ItemHelper.isNameTagItem(itemInHand)) return;
+        event.setCancelled(true);
+        Entity entity = event.getRightClicked();
+        if (!(entity instanceof ArmorStand armorStand)) return;
+        armorStand.setCustomNameVisible(true);
+        armorStand.customName(itemInHand.getItemMeta().displayName());
+    }
     @EventHandler (priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onPlayerTryEditArmorstand(PlayerInteractAtEntityEvent event) {
         Player player = event.getPlayer();

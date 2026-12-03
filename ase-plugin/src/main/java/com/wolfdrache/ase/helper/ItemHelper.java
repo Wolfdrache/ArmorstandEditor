@@ -16,6 +16,7 @@ public class ItemHelper {
     private static final NamespacedKey adjustmentTypeKey = new NamespacedKey("armorstandeditor", "adjustment_type");
     private static final NamespacedKey axisTypeKey = new NamespacedKey("armorstandeditor", "axis_type");
     private static final NamespacedKey copySlotKey = new NamespacedKey("armorstandeditor", "copy_slot");
+    private static final NamespacedKey nameTagKey = new NamespacedKey("armorstandeditor", "name_tag");
 
     public static ItemStack createItemWithLore(Material material, String displayName, String... lore) {
         ItemStack item = new ItemStack(material);
@@ -147,5 +148,21 @@ public class ItemHelper {
         ItemMeta meta = item.getItemMeta();
         if (meta == null) return null;
         return meta.getPersistentDataContainer().get(copySlotKey, PersistentDataType.INTEGER);
+    }
+
+    public static ItemStack createNameTagItem(String displayName) {
+        ItemStack item = createItemWithLore(Material.NAME_TAG, displayName);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            meta.getPersistentDataContainer().set(nameTagKey, PersistentDataType.BYTE, (byte) 1);
+            item.setItemMeta(meta);
+        }
+        return item;
+    }
+    public static boolean isNameTagItem(ItemStack item) {
+        if (item == null || !item.hasItemMeta()) return false;
+        ItemMeta meta = item.getItemMeta();
+        if (meta == null) return false;
+        return meta.getPersistentDataContainer().has(nameTagKey, PersistentDataType.BYTE);
     }
 }

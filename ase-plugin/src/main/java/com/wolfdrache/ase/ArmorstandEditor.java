@@ -1,6 +1,7 @@
 package com.wolfdrache.ase;
 
 import com.wolfdrache.ase.commands.AseEditorItemCommand;
+import com.wolfdrache.ase.commands.AseNameTag;
 import com.wolfdrache.ase.listener.AseListener;
 import com.wolfdrache.ase.manager.AseManager;
 import com.wolfdrache.ase.ui.AseGui;
@@ -25,6 +26,7 @@ public class ArmorstandEditor extends JavaPlugin {
         aseListener = new AseListener(aseManager, aseGui);
 
         getCommand("aseItem").setExecutor(new AseEditorItemCommand());
+        getCommand("aseNameTag").setExecutor(new AseNameTag());
         getServer().getPluginManager().registerEvents(aseListener, this);
         getServer().getPluginManager().registerEvents(aseGui, this);
         getServer().getPluginManager().registerEvents(equipmentGui, this);

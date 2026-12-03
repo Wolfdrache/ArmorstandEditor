@@ -10,6 +10,10 @@ commands:
     description: gives the player the Armorstand Editor item
     usage: /aseItem
     permission: ase.use
+  aseNameTag:
+    description: gives the player a name tag with a custom name
+    usage: /aseNameTag <name>
+    permission: ase.use
 
 permissions:
   ase.use:
